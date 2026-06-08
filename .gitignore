@@ -1,0 +1,19 @@
+﻿# 后端
+wtu-news-server/target/
+wtu-news-server/.idea/
+wtu-news-server/*.iml
+wtu-news-server/**/application-local.yml
+
+# 客户端
+WtuNewsApp/.gradle/
+WtuNewsApp/.idea/
+WtuNewsApp/build/
+WtuNewsApp/app/build/
+WtuNewsApp/local.properties
+WtuNewsApp/*.iml
+WtuNewsApp/**/*.apk
+
+# 系统
+.DS_Store
+Thumbs.db
+*.log

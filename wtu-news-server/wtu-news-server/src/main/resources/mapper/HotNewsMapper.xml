@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.HotNewsMapper">
+
+    <insert id="insertViewLog">
+        INSERT INTO news_view_log(news_id, user_id) VALUES(#{newsId}, #{userId})
+    </insert>
+
+    <update id="incrementViewCount">
+        UPDATE news SET view_count = view_count + 1 WHERE id = #{newsId}
+    </update>
+
+    <select id="selectHotTop50" resultType="entity.HotNews">
+        SELECT
+            n.id, n.title, n.source, n.link,
+            n.view_count AS viewCount,
+            n.favorite_count AS favoriteCount,
+            (n.view_count * 1.0 + n.favorite_count * 5.0 +
+             CASE
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 24 HOUR) THEN 100
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 48 HOUR) THEN 50
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 72 HOUR) THEN 20
+                 ELSE 0
+                 END
+                ) AS hotScore
+        FROM news n
+        ORDER BY hotScore DESC
+            LIMIT 50
+    </select>
+
+    <select id="selectHotByCategory" resultType="entity.HotNews">
+        SELECT
+            n.id, n.title, n.source, n.link,
+            n.view_count AS viewCount,
+            n.favorite_count AS favoriteCount,
+            (n.view_count * 1.0 + n.favorite_count * 5.0 +
+             CASE
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 24 HOUR) THEN 100
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 48 HOUR) THEN 50
+                 WHEN n.publish_time >= DATE_SUB(NOW(), INTERVAL 72 HOUR) THEN 20
+                 ELSE 0
+                 END
+                ) AS hotScore
+        FROM news n
+        WHERE n.category_id = #{categoryId}
+        ORDER BY hotScore DESC
+            LIMIT 20
+    </select>
+
+    <delete id="deleteOldViewLogs">
+        DELETE FROM news_view_log WHERE view_time &lt; DATE_SUB(NOW(), INTERVAL 7 DAY)
+    </delete>
+
+</mapper>

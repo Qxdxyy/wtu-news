@@ -1,0 +1,13 @@
+﻿*.class
+*.jar
+*.war
+*.ear
+*.log
+target/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+application-local.yml
+.DS_Store

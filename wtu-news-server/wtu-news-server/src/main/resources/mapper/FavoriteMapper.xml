@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.FavoriteMapper">
+
+    <insert id="insert">
+        INSERT INTO news_favorite(user_id, news_id) VALUES(#{userId}, #{newsId})
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM news_favorite WHERE user_id = #{userId} AND news_id = #{newsId}
+    </delete>
+
+    <select id="exists" resultType="int">
+        SELECT COUNT(*) FROM news_favorite WHERE user_id = #{userId} AND news_id = #{newsId}
+    </select>
+
+    <select id="selectByUserId" resultType="entity.NewsFavorite">
+        SELECT f.id, f.user_id AS userId, f.news_id AS newsId, f.created_at AS createdAt,
+               n.title, n.source, n.summary, n.image_url AS imageUrl, n.link, n.publish_time AS publishTime
+        FROM news_favorite f
+                 LEFT JOIN news n ON f.news_id = n.id
+        WHERE f.user_id = #{userId}
+        ORDER BY f.created_at DESC
+    </select>
+
+</mapper>
